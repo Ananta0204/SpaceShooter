@@ -15,7 +15,6 @@ using namespace std;
 // Jalankan satu sesi permainan dari awal sampai nyawa habis atau pemain keluar.
 void mainkan() {
     resetGame();
-    mulaiMusik("bgm_game.wav");
     timeout(40);
 
     while (nyawa > 0 && !berhenti) {
@@ -31,23 +30,16 @@ void mainkan() {
         if (t == ' ')              tembak();
         if (t == 'q' || t == 'Q') { berhenti = true; break; }
 
-        // Naikkan gelombang atau munculkan boss setiap skor target tercapai.
-        if (!boss.aktif && skor >= targetSkorWave) {
+        if (skor >= targetSkorWave) {
             gelombang++;
-            if (gelombang % 3 == 0) {
-                buatBoss();
-            } else {
-                targetSkorWave = (gelombang == 2) ? 200 : skor + 100;
-            }
+            targetSkorWave = skor + 100;
         }
 
         if (jedaTembak > 0) jedaTembak--;
         if (kebal > 0)      kebal--;
 
-        gerakBintang(LEBAR, TINGGI);
         gerakPeluru();
         gerakMusuh();
-        gerakBoss();
         munculkanMusuh();
 
         frame++;
@@ -58,7 +50,7 @@ void mainkan() {
     if (skor > 0)            tambahSkor(skor);
 }
 
-// Fungsi utama: atur layar ncurses, warna, baca skor dari file, lalu jalankan menu.
+// Fungsi utama: atur layar ncurses, warna, baca skor dari file, lalu jalankan loop menu.
 int main() {
     if (!setlocale(LC_ALL, "C.UTF-8")) setlocale(LC_ALL, "");
     srand(time(0));
@@ -96,7 +88,6 @@ int main() {
         tampilGameOver();
     }
 
-    hentiMusik();
     endwin();
     return 0;
 }
