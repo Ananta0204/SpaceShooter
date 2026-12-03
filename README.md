@@ -1,8 +1,6 @@
 # 🚀 Space Shooter - C++ Ncurses Implementation
 
-> *Tugas Akhir / Final Project Pengenalan Pemrograman C++*  
-> Game konsol Space Shooter dengan sistem Wave progresif, Boss Fight (30 Detik), Top 5 Highscore, dan Audio.
-
+> *Tugas Akhir Project Pengenalan Pemrograman C++*  
 ---
 
 ## 📋 Daftar Isi
