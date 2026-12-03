@@ -1,7 +1,7 @@
 #include "tampilan.h"
 #include "config.h"
-#include "logika.h"
 #include "audio.h"
+#include "logika.h"
 #include <ncurses.h>
 #include <ctime>
 #include <string>
@@ -35,11 +35,11 @@ void gambarBingkai() {
     attroff(COLOR_PAIR(4) | A_BOLD);
 }
 
-// Gambar satu frame penuh: skor, bingkai, musuh biasa, peluru, dan pesawat.
+// Gambar satu frame penuh: bintang, info skor/HP, bingkai, boss, musuh, peluru, dan pesawat.
 void gambarSemua() {
     erase();
 
-    for (int i = 0; i < MAX_BINTANG; i++){
+    for (int i = 0; i < MAX_BINTANG; i++) {
         int w = (bintang[i].arah == 1) ? 4 : 6;
         attron(COLOR_PAIR(w));
         mvaddch(OFFY + bintang[i].y, OFFX + bintang[i].x, '.');
@@ -56,12 +56,12 @@ void gambarSemua() {
     }
     printw(" (%d/10)", nyawa);
 
-    if (boss.aktif){
+    if (boss.aktif) {
         attron(COLOR_PAIR(1) | A_BOLD);
-        mvprintw(1, PFFX, "BOSS HP: [");
+        mvprintw(1, OFFX, "BOSS HP: [");
         int isi = (boss.hp * 25 + boss.maxHp - 1) / boss.maxHp;
-        for(int i = 0; i < 25; i++);
-         printw("] %d/%d", boss.hp, boss.maxHp);
+        for (int i = 0; i < 25; i++) printw(i < isi ? "=" : "-");
+        printw("] %d/%d", boss.hp, boss.maxHp);
         int sisa = 30 - (int)(time(0) - boss.waktuMulai);
         if (sisa > 0) printw("   |  BOSS MAJU DALAM: %d dtk", sisa);
         else          printw("   |  !! BOSS SEDANG MENYERBU !!");
@@ -70,7 +70,7 @@ void gambarSemua() {
 
     gambarBingkai();
 
-     if (boss.aktif) {
+    if (boss.aktif) {
         string bentuk[4] = {
             "  /=======\\  ",
             " | (O) (O) | ",
@@ -121,9 +121,9 @@ void tampilPapanSkor(int baris) {
         gambarTeksTengah(baris + 2 + i, to_string(i + 1) + ". " + to_string(papanSkor[i]), 6);
 }
 
-// Menu awal versi sederhana (tanpa judul ASCII besar dan tanpa animasi bintang).
+// Menu awal. Return true kalau pemain pilih PLAY, false kalau keluar.
 bool tampilMenu() {
-     mulaiMusik("bgm_menu.wav");
+    mulaiMusik("bgm_menu.wav");
     timeout(80);
     inisialisasiBintang(LAYAR_W, LAYAR_H);
     int pilihan = 0;

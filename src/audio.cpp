@@ -1,18 +1,24 @@
 #include "audio.h"
+#include <cstdlib>
 #include <string>
 
 using namespace std;
 
-// TODO: Putar efek suara saat menembak atau terkena hit.
+// Putar efek suara dari folder assets di latar belakang agar game tidak macet.
 void putarSuara(string namaFile) {
-    (void)namaFile;
+    string cmd = "paplay --latency-msec=50 assets/" + namaFile + " >/dev/null 2>&1 &";
+    system(cmd.c_str());
 }
 
-// TODO: Hentikan musik latar.
+// Hentikan semua musik latar yang sedang berputar.
 void hentiMusik() {
+    system("pkill -f \"while paplay\" >/dev/null 2>&1");
+    system("pkill -f \"assets/bgm_\" >/dev/null 2>&1");
 }
 
-// TODO: Putar musik latar berulang-ulang.
+// Putar musik latar berulang-ulang sampai dihentikan.
 void mulaiMusik(string namaFile) {
-    (void)namaFile;
+    hentiMusik();
+    string cmd = "sh -c 'while paplay --latency-msec=120 assets/" + namaFile + " >/dev/null 2>&1; do :; done' >/dev/null 2>&1 &";
+    system(cmd.c_str());
 }
