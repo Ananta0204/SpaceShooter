@@ -153,9 +153,9 @@ Universitas Lampung
 
 | Nama                      | NPM     |
 | ------------------------- | ------- |
-| Ananta (isi nama lengkap) | Isi NPM |
-| Nama Anggota 2            | Isi NPM |
-| Nama Anggota 3            | Isi NPM |
+| Firzy Ananta Naufal  | 2617051041 |
+| Lidiya Safitri Rustam           | 2617051042 |
+| Mutiara Asa Putri Wibowo            | 2617051003 |
 
 Dibuat dengan ❤ menggunakan C++
 
